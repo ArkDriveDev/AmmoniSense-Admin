@@ -166,17 +166,24 @@ export default function AdminInspectionSites() {
       <IonHeader>
         <IonToolbar style={{ '--background': '#1a365d', '--color': '#ffffff' }}>
           <IonTitle style={{ fontWeight: 'bold' }}>INSPECTION SITES DIRECTORY</IonTitle>
-          <IonButtons slot="end">
+          <IonButtons slot="end" style={{ display: 'flex', alignItems: 'center', gap: '8px', paddingRight: '8px' }}>
             <IonButton
               fill="solid"
-              color="light"
+              color="primary"
               onClick={handleOpenAddSite}
-              style={{ fontWeight: 700, fontSize: '12px', marginRight: '6px', color: '#1a365d' }}
+              style={{
+                fontWeight: 700,
+                fontSize: '13px',
+                '--background': '#ffffff',
+                '--color': '#1a365d',
+                '--box-shadow': '0 2px 6px rgba(0,0,0,0.2)',
+                borderRadius: '6px'
+              }}
             >
-              <IonIcon icon={addOutline} slot="start" />
-              ADD SITE
+              <IonIcon icon={addOutline} slot="start" style={{ fontSize: '18px', color: '#1a365d' }} />
+              <span style={{ color: '#1a365d', fontWeight: 800 }}>+ ADD SITE</span>
             </IonButton>
-            <IonButton onClick={() => triggerSync(fetchInspectionSites)}>
+            <IonButton onClick={() => triggerSync(fetchInspectionSites)} style={{ '--color': '#ffffff' }}>
               <IonIcon icon={refreshOutline} />
             </IonButton>
           </IonButtons>
@@ -242,6 +249,43 @@ export default function AdminInspectionSites() {
               ))}
             </IonSelect>
           </div>
+
+          {/* Add Site Button on the Most Right of the Search and Sort Bar */}
+          <button
+            type="button"
+            onClick={handleOpenAddSite}
+            style={{
+              marginLeft: 'auto',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              height: '42px',
+              padding: '0 16px',
+              backgroundColor: '#1a365d',
+              color: '#ffffff',
+              border: 'none',
+              borderRadius: '21px',
+              fontWeight: 700,
+              fontSize: '13px',
+              cursor: 'pointer',
+              boxShadow: '0 2px 6px rgba(26, 54, 93, 0.3)',
+              transition: 'all 0.2s ease',
+              whiteSpace: 'nowrap'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#2c5282';
+              e.currentTarget.style.transform = 'translateY(-1px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = '#1a365d';
+              e.currentTarget.style.transform = 'translateY(0)';
+            }}
+            title="Add Site"
+          >
+            <IonIcon icon={addOutline} style={{ fontSize: '18px', fontWeight: 'bold' }} />
+            <span>ADD SITE</span>
+          </button>
         </SearchAndSortBar>
       </IonHeader>
 
